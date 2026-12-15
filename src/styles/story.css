@@ -1,0 +1,309 @@
+:root {
+  --ink: #4b2c3a;
+  --ink-soft: #94707f;
+  --paper: #fffaf6;
+  --rose: #f28ba6;
+  --shadow: 0 0.6rem 2.2rem rgb(60 25 45 / 18%);
+}
+
+#overlay > * {
+  pointer-events: auto;
+}
+
+#overlay [hidden] {
+  display: none;
+}
+
+#overlay .flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tap {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+}
+
+svg {
+  display: block;
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Speech bubble. `translate` and --tail are set every frame to follow the speaker. */
+.bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(25rem, calc(100vw - 1.75rem));
+  padding: 0.85rem 1.4rem 1rem;
+  border-radius: 1.6rem;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  cursor: pointer;
+  pointer-events: none !important;
+  transform-origin: var(--tail, 50%) 100%;
+  animation: pop 0.38s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+.bubble:has(.next) {
+  padding-right: 2.7rem;
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -0.55rem;
+  left: var(--tail, 50%);
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 0 0 0.45rem;
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg) skew(8deg, 8deg);
+}
+
+.bubble[data-speaker='bub'] {
+  background: #ffeef1;
+}
+
+.bubble p {
+  margin: 0;
+}
+
+.name {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.bubble[data-speaker='bub'] .name {
+  color: #c05375;
+}
+
+.line {
+  font-family: Delius, 'Comic Sans MS', cursive;
+  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.unseen {
+  visibility: hidden;
+}
+
+.next {
+  position: absolute;
+  right: 0.1rem;
+  bottom: 0.1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--rose);
+  opacity: 0;
+  pointer-events: auto;
+  transition: opacity 0.3s;
+}
+
+.next svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  stroke-width: 2.4;
+  animation: bob 1.4s ease-in-out infinite;
+}
+
+.done .next,
+.next:focus-visible {
+  opacity: 1;
+}
+
+.answers {
+  position: absolute;
+  inset: auto 0 calc(1.75rem + env(safe-area-inset-bottom));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0 1.25rem;
+  outline: none;
+  pointer-events: none !important;
+  animation: appear 0.7s 0.35s ease both;
+}
+
+.pill {
+  min-height: 3.25rem;
+  padding: 0.6rem 1.8rem;
+  border: 0;
+  border-radius: 2rem;
+  background: rgb(255 250 246 / 88%);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-size: 1.08rem;
+  font-weight: 700;
+  pointer-events: auto;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.pill:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+.pill:active {
+  transform: scale(0.97);
+}
+
+.pill.primary {
+  background: #ffc2d1;
+}
+
+.pill.primary:hover {
+  background: #ffd0dc;
+}
+
+.title {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  padding: 1.5rem 1.5rem clamp(2rem, 7vh, 7rem);
+  color: #fff6ef;
+  text-align: center;
+  animation: appear 1.8s ease both;
+}
+
+.title h1 {
+  margin: 0;
+  font-family: Delius, cursive;
+  font-size: clamp(2.5rem, 1.6rem + 4vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1.15;
+  text-shadow: 0 0.1rem 1.6rem rgb(70 30 55 / 45%);
+  text-wrap: balance;
+}
+
+.title p {
+  margin: 0.5rem 0 1.8rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-shadow: 0 0 1rem rgb(70 30 55 / 60%);
+}
+
+.ending {
+  position: absolute;
+  inset: auto 0 calc(1.75rem + env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: center;
+  pointer-events: none !important;
+  animation: appear 2s ease both;
+}
+
+.controls {
+  position: absolute;
+  top: calc(0.6rem + env(safe-area-inset-top));
+  right: calc(0.6rem + env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  color: #fff6ef;
+  filter: drop-shadow(0 0 0.35rem rgb(50 20 40 / 65%));
+}
+
+.control {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+
+.control:hover {
+  background: rgb(255 255 255 / 16%);
+}
+
+.muted .waves {
+  opacity: 0.15;
+}
+
+/* The slider appears when the controls are used. Phones have volume keys. */
+.volume {
+  width: 5rem;
+  height: 2.75rem;
+  margin: 0 0.4rem 0 0;
+  accent-color: #ffc2d1;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.controls:hover .volume,
+.controls:focus-within .volume {
+  opacity: 1;
+}
+
+@media (pointer: coarse) {
+  .volume {
+    display: none;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(0.18rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble,
+  .next svg {
+    animation: none;
+  }
+}
