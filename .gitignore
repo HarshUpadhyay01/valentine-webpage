@@ -1,0 +1,27 @@
+# Dependencies and generated files
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+*.tsbuildinfo
+*.log
+
+# Private: local tools and notes
+/.*/
+.mcp.json
+
+# Private: images the characters and the hill are modelled on
+/reference/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor and system files
+.DS_Store
+*.swp
